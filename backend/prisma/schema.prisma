@@ -1,0 +1,23 @@
+model User {
+  id       String @id @default(uuid())
+  email    String @unique
+  password String
+  createdAt DateTime @default(now())
+}
+
+model Resume {
+  id        String   @id @default(uuid())
+  userId    String
+  content   String
+  score     Int?
+  createdAt DateTime @default(now())
+}
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
