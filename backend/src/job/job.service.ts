@@ -8,7 +8,7 @@ export class JobService {
     private prisma: PrismaService,
     private ai: AiService,
   ) {}
-
+// dfd
   async matchJob(resumeFile: Express.Multer.File, jobDescription: string) {
     if (!resumeFile) throw new BadRequestException('Resume PDF is required');
     if (!jobDescription?.trim()) throw new BadRequestException('Job description is required');
