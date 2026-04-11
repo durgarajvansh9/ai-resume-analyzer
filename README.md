@@ -112,3 +112,16 @@ Frontend runs on `http://localhost:3000`
 - **Mid-level devs** — check how well your profile matches a job before spending time applying
 - **Career switchers** — identify skill gaps between your current experience and your target role
 - **Interview anxiety** — practice with AI-generated questions at your own pace with instant feedback
+
+---
+
+## Contributing
+
+Contributions are welcome! If you have ideas for new features, bug fixes, or improvements — feel free to open an issue or submit a pull request.
+
+1. Fork the repo
+2. Create a feature branch: `git checkout -b feature/your-feature`
+3. Commit your changes: `git commit -m "feat: your feature"`
+4. Push and open a PR
+
+No contribution is too small — even fixing a typo helps.
