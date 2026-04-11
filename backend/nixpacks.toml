@@ -1,5 +1,5 @@
 [phases.build]
-cmds = ["npm install", "npm run build"]
+cmds = ["npm run build", "npx prisma migrate deploy"]
 
 [start]
 cmd = "npm run start:prod"
