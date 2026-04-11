@@ -1,7 +1,16 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
 model User {
-  id       String @id @default(uuid())
-  email    String @unique
-  password String
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
   createdAt DateTime @default(now())
 }
 
@@ -13,11 +22,40 @@ model Resume {
   createdAt DateTime @default(now())
 }
 
-generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+model InterviewSession {
+  id         String              @id @default(uuid())
+  role       String
+  difficulty String
+  createdAt  DateTime            @default(now())
+  questions  InterviewQuestion[]
 }
 
-datasource db {
-  provider = "postgresql"
+model InterviewQuestion {
+  id        String            @id @default(uuid())
+  sessionId String
+  question  String
+  order     Int
+  session   InterviewSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  answer    InterviewAnswer?
+}
+
+model InterviewAnswer {
+  id         String            @id @default(uuid())
+  questionId String            @unique
+  answer     String
+  score      Int?
+  feedback   String?
+  improvements String?
+  question   InterviewQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+}
+
+model JobMatch {
+  id             String   @id @default(uuid())
+  resume         String
+  jobDescription String
+  matchScore     Int
+  matchedSkills  String[]
+  missingSkills  String[]
+  suggestions    String
+  createdAt      DateTime @default(now())
 }
