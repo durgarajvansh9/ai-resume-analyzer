@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
+import ReactMarkdown from 'react-markdown';
 import { analyzeResume } from '../services/api';
 
 export default function Page() {
@@ -113,8 +114,16 @@ export default function Page() {
         {/* Result */}
         {result && (
           <div className="rounded-2xl bg-slate-800/60 border border-slate-700 p-6">
-            <h2 className="text-sm font-semibold text-slate-400 uppercase tracking-widest mb-4">AI Feedback</h2>
-            <div className="text-slate-200 text-sm leading-relaxed whitespace-pre-wrap">{result}</div>
+            <h2 className="text-sm font-semibold text-slate-400 uppercase tracking-widest mb-4">
+              AI Feedback
+            </h2>
+            <div className="prose prose-invert prose-sm max-w-none
+              prose-headings:text-white prose-headings:font-semibold
+              prose-strong:text-white
+              prose-li:text-slate-300
+              prose-p:text-slate-300 prose-p:leading-relaxed">
+              <ReactMarkdown>{result}</ReactMarkdown>
+            </div>
           </div>
         )}
       </div>

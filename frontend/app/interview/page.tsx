@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import ReactMarkdown from 'react-markdown';
 import { startInterview, submitAnswer, getInterviewResult } from '../../services/api';
 
 type Question = { id: string; question: string; order: number };
@@ -165,8 +166,13 @@ export default function InterviewPage() {
                       {submitted[q.id].score}/100
                     </span>
                   </div>
-                  <p className="text-slate-300"><span className="text-slate-500">Feedback: </span>{submitted[q.id].feedback}</p>
-                  <p className="text-slate-300"><span className="text-slate-500">Improve: </span>{submitted[q.id].improvements}</p>
+                  <div className="text-slate-300 text-xs prose prose-invert prose-xs max-w-none prose-p:my-0 prose-strong:text-white">
+                    <ReactMarkdown>{submitted[q.id].feedback}</ReactMarkdown>
+                  </div>
+                  <div className="text-slate-300 text-xs prose prose-invert prose-xs max-w-none prose-p:my-0 prose-strong:text-white">
+                    <span className="text-slate-500 not-prose">Improve: </span>
+                    <ReactMarkdown>{submitted[q.id].improvements}</ReactMarkdown>
+                  </div>
                 </div>
               )}
             </div>

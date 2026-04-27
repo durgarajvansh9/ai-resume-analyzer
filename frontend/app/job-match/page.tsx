@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import ReactMarkdown from 'react-markdown';
 import { matchJob } from '../../services/api';
 
 type MatchResult = {
@@ -151,7 +152,9 @@ export default function JobMatchPage() {
 
           <div className="bg-slate-800/40 border border-slate-700 rounded-2xl p-5">
             <p className="text-indigo-400 text-sm font-semibold mb-2">Suggestions</p>
-            <p className="text-slate-300 text-sm leading-relaxed whitespace-pre-wrap">{result.suggestions}</p>
+            <div className="prose prose-invert prose-sm max-w-none prose-p:text-slate-300 prose-strong:text-white prose-li:text-slate-300">
+              <ReactMarkdown>{result.suggestions}</ReactMarkdown>
+            </div>
           </div>
         </div>
       )}
